@@ -1,0 +1,29 @@
+طريقة رفع موقع HOLOL NAWAR على Vercel
+====================================
+
+هذه النسخة تستخدم pnpm بدل npm لتجنب خطأ:
+Exit handler never called
+
+مهم جداً قبل إعادة النشر:
+
+1) ارفع جميع ملفات هذه النسخة إلى مستودع GitHub.
+2) تأكد أن الملف pnpm-lock.yaml موجود في جذر المشروع.
+3) تأكد أن package-lock.json غير موجود إطلاقاً.
+4) افتح مشروعك في Vercel ثم:
+   Settings > Build and Deployment
+5) اجعل Framework Preset = Next.js
+6) في Install Command:
+   أوقف زر Override واحذف الأمر القديم npm ci --no-audit --no-fund
+   لا تكتب أي أمر يدوي؛ اترك Vercel يكتشف pnpm تلقائياً.
+7) في Build Command:
+   أوقف Override واترك الإعداد التلقائي.
+8) في Output Directory:
+   أوقف Override واتركه تلقائياً.
+9) اختر Node.js Version = 20.x
+10) من Deployments اختر Redeploy ثم ألغِ استخدام Build Cache / امسح الكاش.
+
+يجب أن يظهر في سجل البناء سطر قريب من:
+Detected pnpm-lock.yaml
+أو استخدام pnpm 10
+
+إذا ظهر npm ci مرة أخرى فهذا يعني أن Install Command Override ما زال مفعلاً داخل إعدادات Vercel، وليس مشكلة في الملفات.
